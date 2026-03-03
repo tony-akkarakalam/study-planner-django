@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm card-balanced">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h1 class="h4 mb-0">Profile Settings</h1>
+            <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm">Change Password</a>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="row g-4">
+            {% csrf_token %}
+            <div class="col-lg-6">
+                <div class="form-column p-3 rounded-3 border h-100">
+                    <h6 class="mb-3">Account</h6>
+                    {% include "partials/form_fields.html" with form=user_form %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="form-column p-3 rounded-3 border h-100">
+                    <h6 class="mb-3">Preferences</h6>
+                    {% include "partials/form_fields.html" with form=profile_form %}
+                </div>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-warning" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

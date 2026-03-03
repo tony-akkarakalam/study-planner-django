@@ -1,0 +1,56 @@
+﻿{% extends "base.html" %}
+{% block title %}Planner Home{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="metric-card"><h6>Today's Focus</h6><p>{{ hours_today }} hrs</p></div></div>
+    <div class="col-md-4"><div class="metric-card"><h6>Upcoming Tasks</h6><p>{{ upcoming_tasks|length }}</p></div></div>
+    <div class="col-md-4"><div class="metric-card"><h6>Recent Sessions</h6><p>{{ recent_sessions|length }}</p></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm card-balanced h-100">
+            <div class="card-body">
+                <h2 class="h5">Pomodoro Timer</h2>
+                <p class="text-body-secondary small">Use focused intervals to improve retention.</p>
+                <div id="pomodoro" class="pomodoro" data-minutes="25">
+                    <div class="pomodoro-time">25:00</div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-warning btn-sm" data-action="start">Start</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-action="pause">Pause</button>
+                        <button class="btn btn-outline-secondary btn-sm" data-action="reset">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm card-balanced mb-3">
+            <div class="card-body">
+                <h2 class="h6">Upcoming Tasks</h2>
+                <ul class="list-group list-group-flush">
+                    {% for task in upcoming_tasks %}
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <span>{{ task.title }}</span>
+                            <span class="badge text-bg-secondary">{{ task.priority }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item px-0">No pending tasks.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm card-balanced">
+            <div class="card-body">
+                <h2 class="h6">Quick Actions</h2>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'planner:session_create' %}">Add Session</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'planner:task_create' %}">Add Task</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'planner:subjects' %}">Manage Subjects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

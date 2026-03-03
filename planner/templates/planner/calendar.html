@@ -1,0 +1,42 @@
+﻿{% extends "base.html" %}
+{% block title %}Calendar{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm card-balanced">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <a class="btn btn-sm btn-outline-secondary" href="?year={{ prev_year }}&month={{ prev_month }}">Previous</a>
+            <h1 class="h5 mb-0">{{ month_name }} {{ year }}</h1>
+            <a class="btn btn-sm btn-outline-secondary" href="?year={{ next_year }}&month={{ next_month }}">Next</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered calendar-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for week in grid %}
+                        <tr>
+                            {% for cell in week %}
+                                {% if cell %}
+                                    <td>
+                                        <div class="fw-semibold">{{ cell.day }}</div>
+                                        <div class="small text-body-secondary">{{ cell.minutes }} min</div>
+                                        {% for item in cell.sessions|slice:":2" %}
+                                            <div class="small">{{ item.subject.name }}</div>
+                                        {% endfor %}
+                                    </td>
+                                {% else %}
+                                    <td class="bg-body-tertiary"></td>
+                                {% endif %}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% block title %}Daily Goal{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm card-balanced">
+    <div class="card-body">
+        <h1 class="h5">Daily Goal - {{ goal.date }}</h1>
+        <p class="text-body-secondary">Achieved {{ goal.achieved_hours }}h of {{ goal.target_hours }}h</p>
+        <div class="progress mb-3" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" style="width: {{ progress }}%">{{ progress }}%</div>
+        </div>
+
+        <form method="post" class="row g-3 align-items-end" novalidate>
+            {% csrf_token %}
+            <div class="col-md-4">{{ form.target_hours.label_tag }}{{ form.target_hours }}
+                {% for error in form.target_hours.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-3"><button class="btn btn-warning" type="submit">Update Goal</button></div>
+        </form>
+    </div>
+</div>
+{% endblock %}

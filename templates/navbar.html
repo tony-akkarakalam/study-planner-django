@@ -1,0 +1,32 @@
+﻿<nav class="navbar navbar-expand-lg sticky-top glass-nav border-bottom">
+    <div class="container">
+        <a class="navbar-brand brand-mark" href="/">StudyPlanner</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/features/">Features</a></li>
+
+                {% if request.user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="/planner/">Planner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard/">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/accounts/profile/">Profile</a></li>
+                    <li class="nav-item">
+                        <button type="button" class="btn btn-sm btn-outline-light" id="theme-toggle-btn" data-theme-endpoint="{% url 'accounts:toggle_theme' %}">Theme</button>
+                    </li>
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-warning">Logout</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="btn btn-sm btn-outline-light" href="{% url 'accounts:login' %}">Login</a></li>
+                    <li class="nav-item"><a class="btn btn-sm btn-warning" href="{% url 'accounts:register' %}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

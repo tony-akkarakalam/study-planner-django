@@ -1,0 +1,64 @@
+﻿{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm card-balanced">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h1 class="h5 mb-0">Tasks</h1>
+            <a class="btn btn-warning btn-sm" href="{% url 'planner:task_create' %}">Add Task</a>
+        </div>
+
+        <form class="row g-2 mb-3 align-items-end" method="get">
+            <div class="col-md-4"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Search"></div>
+            <div class="col-md-3">
+                <select class="form-select form-select-sm" name="status">
+                    <option value="">Any Status</option>
+                    {% for key, label in task_status_choices %}
+                        <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select form-select-sm" name="priority">
+                    <option value="">Any Priority</option>
+                    {% for key, label in task_priority_choices %}
+                        <option value="{{ key }}" {% if priority == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-outline-secondary btn-sm w-100">Filter</button></div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Title</th><th>Priority</th><th>Due</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                {% for task in page_obj %}
+                    <tr>
+                        <td>{{ task.title }}</td>
+                        <td><span class="badge text-bg-{% if task.priority == 'high' %}danger{% elif task.priority == 'medium' %}warning{% else %}secondary{% endif %}">{{ task.get_priority_display }}</span></td>
+                        <td>{{ task.due_date|default:'-' }}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm {% if task.status == 'completed' %}btn-success{% else %}btn-outline-success{% endif %} js-async-toggle"
+                                    data-endpoint="{% url 'planner:task_toggle' task.pk %}" data-kind="task">
+                                {{ task.get_status_display }}
+                            </button>
+                        </td>
+                        <td class="text-end">
+                            <div class="table-actions">
+                                <a href="{% url 'planner:task_edit' task.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                                <a href="{% url 'planner:task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">No tasks found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% include 'planner/pagination.html' with page_obj=page_obj %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+﻿<aside class="sidebar-shell">
+    <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+            <h6 class="text-uppercase small fw-bold text-body-secondary">Quick Access</h6>
+            <div class="list-group list-group-flush mt-3">
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:index' %}">Planner Home</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:subjects' %}">Subjects</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:sessions' %}">Study Sessions</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:tasks' %}">Tasks</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:daily_goal' %}">Daily Goal</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'planner:calendar' %}">Calendar</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'dashboard:index' %}">Analytics</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h6 class="small fw-bold">Focus Tip</h6>
+            <p class="small mb-0 text-body-secondary">Work in 25-minute blocks, then take a 5-minute break. Repeat 4 cycles and rest for 20 minutes.</p>
+        </div>
+    </div>
+</aside>
